@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahdi Editor | طراح گرافیک و دیجیتال مارکتینگ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B0C10'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Tahoma' font-weight='700' fill='%23E3A542' text-anchor='middle'%3Eم%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --accent: #00D9FF;
+            --dark: #0a0a1a;
+            --darker: #050510;
+            --card-bg: rgba(255,255,255,0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--darker);
+            color: #fff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--darker); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatParticle linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background: rgba(10, 10, 26, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(108, 99, 255, 0.2);
+            padding: 15px 0;
+            transition: all 0.4s ease;
+            z-index: 1000;
+        }
+
+        .navbar-custom.scrolled {
+            padding: 8px 0;
+            background: rgba(5, 5, 16, 0.95);
+            box-shadow: 0 5px 30px rgba(108, 99, 255, 0.15);
+        }
+
+        .navbar-brand {
+            font-weight: 900;
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-link {
+            color: #ccc !important;
+            font-weight: 500;
+            margin: 0 8px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--accent) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-bg-gradient {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(108, 99, 255, 0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(255, 101, 132, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 80%, rgba(0, 217, 255, 0.06) 0%, transparent 50%);
+            animation: rotateBg 30s linear infinite;
+        }
+
+        @keyframes rotateBg {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Profile Image */
+        .profile-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .profile-ring {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            padding: 5px;
+            background: conic-gradient(var(--primary), var(--accent), var(--secondary), var(--primary));
+            animation: rotateRing 4s linear infinite;
+            position: relative;
+        }
+
+        @keyframes rotateRing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .profile-ring-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            padding: 4px;
+            background: var(--darker);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .profile-status {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            width: 25px;
+            height: 25px;
+            background: #00ff88;
+            border-radius: 50%;
+            border: 4px solid var(--darker);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(0, 255, 136, 0); }
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.15;
+            font-size: 2rem;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(5deg); }
+            66% { transform: translateY(10px) rotate(-5deg); }
+        }
+
+        .fe-1 { top: 15%; left: 10%; animation-delay: 0s; color: var(--primary); }
+        .fe-2 { top: 25%; right: 15%; animation-delay: 1s; color: var(--secondary); }
+        .fe-3 { bottom: 30%; left: 5%; animation-delay: 2s; color: var(--accent); }
+        .fe-4 { bottom: 20%; right: 10%; animation-delay: 3s; color: var(--primary); }
+        .fe-5 { top: 60%; left: 20%; animation-delay: 1.5s; color: #FFD700; }
+        .fe-6 { top: 40%; right: 5%; animation-delay: 2.5s; color: var(--accent); }
+
+        /* Typewriter */
+        .typewriter {
+            display: inline-block;
+            border-left: 3px solid var(--accent);
+            padding-left: 10px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { border-color: var(--accent); }
+            50% { border-color: transparent; }
+        }
+
+        /* CTA Buttons */
+        .btn-glow {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Vazirmatn';
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+            z-index: 1;
+        }
+
+        .btn-primary-glow {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            box-shadow: 0 5px 30px rgba(108, 99, 255, 0.4);
+        }
+
+        .btn-primary-glow:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(108, 99, 255, 0.6);
+        }
+
+        .btn-outline-glow {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-outline-glow:hover {
+            background: var(--secondary);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(255, 101, 132, 0.4);
+        }
+
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        /* Eye Follow */
+        .eyes-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 999;
+            display: flex;
+            gap: 15px;
+        }
+
+        .eye {
+            width: 50px;
+            height: 50px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3), inset 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        .pupil {
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle at 40% 40%, #333, #000);
+            border-radius: 50%;
+            transition: transform 0.1s;
+            position: relative;
+        }
+
+        .pupil::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            border-radius: 50%;
+            top: 3px;
+            left: 4px;
+        }
+
+        /* Section Styles */
+        section {
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 1.1rem;
+            margin-bottom: 60px;
+        }
+
+        /* Services */
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(108,99,255,0.1), rgba(0,217,255,0.05));
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            border-color: rgba(108,99,255,0.3);
+            box-shadow: 0 20px 60px rgba(108,99,255,0.15);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .si-1 { background: linear-gradient(135deg, #6C63FF33, #6C63FF11); color: var(--primary); }
+        .si-2 { background: linear-gradient(135deg, #FF658433, #FF658411); color: var(--secondary); }
+        .si-3 { background: linear-gradient(135deg, #00D9FF33, #00D9FF11); color: var(--accent); }
+        .si-4 { background: linear-gradient(135deg, #FFD70033, #FFD70011); color: #FFD700; }
+
+        .service-card h4 {
+            font-weight: 700;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card p {
+            color: #999;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-price {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 25px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Social Links */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 18px 15px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .social-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .social-btn:hover::before {
+            left: 100%;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            color: #fff;
+        }
+
+        .social-btn i {
+            font-size: 1.4rem;
+        }
+
+        .s-instagram { background: linear-gradient(135deg, #833AB4, #E1306C, #F77737); }
+        .s-whatsapp { background: linear-gradient(135deg, #128C7E, #25D366); }
+        .s-telegram { background: linear-gradient(135deg, #0088cc, #00BFFF); }
+        .s-linkedin { background: linear-gradient(135deg, #0A66C2, #0077B5); }
+        .s-twitter { background: linear-gradient(135deg, #14171A, #657786); }
+        .s-facebook { background: linear-gradient(135deg, #1877F2, #42A5F5); }
+        .s-github { background: linear-gradient(135deg, #24292e, #586069); }
+        .s-bale { background: linear-gradient(135deg, #00BCD4, #00ffbb); }
+        .s-rubika { background: linear-gradient(135deg, #FF5722, #FF9800); }
+        .s-eitaa { background: linear-gradient(135deg, #ff9900, #cd8500); }
+
+        .social-btn:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* About Section */
+        .about-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            padding: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .skill-bar {
+            margin-bottom: 20px;
+        }
+
+        .skill-bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .skill-bar-track {
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 2s cubic-bezier(0.23, 1, 0.32, 1);
+            width: 0;
+        }
+
+        .sbf-1 { background: linear-gradient(90deg, var(--primary), var(--accent)); }
+        .sbf-2 { background: linear-gradient(90deg, var(--secondary), #FFD700); }
+        .sbf-3 { background: linear-gradient(90deg, var(--accent), #00ff88); }
+        .sbf-4 { background: linear-gradient(90deg, #FFD700, var(--secondary)); }
+
+        /* Booking Form */
+        .booking-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            padding: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-control, .form-select {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            border-radius: 12px;
+            padding: 14px 20px;
+            font-family: 'Vazirmatn';
+            transition: all 0.3s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: rgba(255,255,255,0.08);
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(108, 99, 255, 0.2);
+            color: #fff;
+        }
+
+        .form-control::placeholder {
+            color: #666;
+        }
+
+        .form-select option {
+            background: var(--dark);
+            color: #fff;
+        }
+
+        .form-label {
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #ccc;
+        }
+
+        /* Scroll Arrow */
+        .scroll-down-arrow {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        .scroll-down-arrow i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(15px); }
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.3rem;
+            cursor: pointer;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s;
+            border: none;
+            box-shadow: 0 5px 25px rgba(108,99,255,0.4);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(108,99,255,0.6);
+        }
+
+        /* Stats */
+        .stat-item {
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: #888;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        /* Consultation Badge */
+        .consult-badge {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            z-index: 999;
+            animation: pulseScale 2s infinite;
+        }
+
+        @keyframes pulseScale {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .consult-badge a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: #fff;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s;
+        }
+
+        .consult-badge a:hover {
+            box-shadow: 0 10px 35px rgba(37, 211, 102, 0.6);
+            transform: translateY(-3px);
+        }
+
+        /* Testimonial */
+        .testimonial-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 35px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s;
+        }
+
+        .testimonial-card:hover {
+            border-color: rgba(108,99,255,0.3);
+            transform: translateY(-5px);
+        }
+
+        .testimonial-stars {
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(5,5,16,0.95);
+            border-top: 1px solid rgba(108,99,255,0.15);
+            padding: 40px 0 20px;
+        }
+
+        /* Animate on Scroll */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-on-scroll.from-left {
+            transform: translateX(-60px);
+        }
+
+        .animate-on-scroll.from-left.animated {
+            transform: translateX(0);
+        }
+
+        .animate-on-scroll.from-right {
+            transform: translateX(60px);
+        }
+
+        .animate-on-scroll.from-right.animated {
+            transform: translateX(0);
+        }
+
+        .animate-on-scroll.scale-up {
+            transform: scale(0.8);
+        }
+
+        .animate-on-scroll.scale-up.animated {
+            transform: scale(1);
+        }
+
+        /* Glowing Divider */
+        .glow-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--accent), transparent);
+            margin: 0 auto;
+            width: 200px;
+            margin-bottom: 60px;
+        }
+
+        /* Marquee */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 20px 0;
+            background: rgba(108,99,255,0.05);
+            border-top: 1px solid rgba(108,99,255,0.1);
+            border-bottom: 1px solid rgba(108,99,255,0.1);
+        }
+
+        .marquee-text {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.3);
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Cursor follower */
+        .cursor-follower {
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.15s ease-out;
+            opacity: 0.5;
+        }
+
+        /* Modal Styling */
+        .modal-content {
+            background: var(--dark);
+            border: 1px solid rgba(108,99,255,0.2);
+            border-radius: 24px;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .modal-footer {
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .btn-close {
+            filter: invert(1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .eyes-container { display: none; }
+            .cursor-follower { display: none; }
+            .section-title { font-size: 1.8rem; }
+            .hero-section { text-align: center; }
+            .profile-ring { width: 170px; height: 170px; }
+            .about-card, .booking-card { padding: 30px 20px; }
+            .consult-badge { bottom: 90px; right: 15px; }
+            .consult-badge a { padding: 10px 18px; font-size: 0.85rem; }
+            .back-to-top { right: 15px; bottom: 20px; }
+            .social-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--darker);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(108,99,255,0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .loader-text {
+            margin-top: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Pricing Badge */
+        .popular-badge {
+            position: absolute;
+            top: -0px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--secondary), #FFD700);
+            padding: 5px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* Contact Arrow */
+        .contact-arrow-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .contact-arrow {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            animation: bounceArrow 2s infinite;
+        }
+
+        @keyframes bounceArrow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        .contact-arrow i {
+            font-size: 2.5rem;
+        }
+
+        .contact-arrow:hover {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+        <div class="loader-text">در حال بارگذاری...</div>
+    </div>
+
+    <!-- Cursor Follower -->
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- Eyes -->
+    <!-- <div class="eyes-container">
+        <div class="eye">
+            <div class="pupil" id="pupil1"></div>
+        </div>
+        <div class="eye">
+            <div class="pupil" id="pupil2"></div>
+        </div>
+    </div> -->
+
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="">
+                <img src="https://i.postimg.cc/RFBMXdFY/Untitled-1.png" alt="Logo" height="30" class="me-2" style="border-radius: 4px;">
+                <i class="fas fa-film me-2"></i>Mahdi Editor
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="#hero">خانه</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">خدمات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">درباره ما</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#booking">رزرو</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#social">ارتباط</a></li>
+                </ul>
+                <a href="#booking" class="btn btn-sm btn-glow btn-primary-glow d-none d-lg-inline-block" style="padding: 10px 25px; font-size: 0.9rem;">
+                    <i class="fas fa-calendar-check me-1"></i> رزرو مشاوره
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="hero-bg-gradient"></div>
+
+        <!-- Floating Elements -->
+        <div class="floating-element fe-1"><i class="fab fa-html5"></i></div>
+        <div class="floating-element fe-2"><i class="fab fa-css3-alt"></i></div>
+        <div class="floating-element fe-3"><i class="fab fa-js-square"></i></div>
+        <div class="floating-element fe-4"><i class="fab fa-react"></i></div>
+        <div class="floating-element fe-5"><i class="fas fa-palette"></i></div>
+        <div class="floating-element fe-6"><i class="fas fa-chart-line"></i></div>
+
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 text-center text-lg-end mb-5 mb-lg-0">
+                    <div class="profile-container animate-on-scroll scale-up">
+                        <div class="profile-ring">
+                            <div class="profile-ring-inner">
+                                <div class="profile-img">
+                                    <img src="https://i.postimg.cc/Y2nf3w8r/01.jpg" alt="Profile" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-status"></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="animate-on-scroll from-right" style="transition-delay: 0.2s;">
+                        <span class="badge rounded-pill px-3 py-2 mb-3" style="background: rgba(108,99,255,0.2); color: var(--primary); font-size: 0.9rem;">
+                            <i class="fas fa-rocket me-1"></i> آماده همکاری
+                        </span>
+                        <h1 style="font-size: 2.8rem; font-weight: 900; line-height: 1.5;">
+                            سلام، من
+                            <span style="background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">متخصص تولید محتوا  </span>
+                            <br>و
+                            <span style="background: linear-gradient(135deg, var(--secondary), #FFD700); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">دیجیتال مارکتر</span>
+                            هستم
+                        </h1>
+                        <p class="typewriter" id="typewriter" style="font-size: 1.2rem; color: #aaa; margin: 20px 0;"></p>
+                        <p style="color: #888; font-size: 1rem; line-height: 2; margin-bottom: 30px;">
+                            طراحی وب‌سایت حرفه‌ای، تولید محتوا، مدیریت شبکه‌های اجتماعی و استراتژی دیجیتال مارکتینگ برای رشد کسب‌وکار شما
+                        </p>
+                        <div class="d-flex gap-3 flex-wrap justify-content-center justify-content-lg-start">
+                            <a href="#booking" class="btn btn-glow btn-primary-glow">
+                                <i class="fas fa-calendar-alt me-2"></i> رزرو خدمات
+                            </a>
+                            <a href="#social" class="btn btn-glow btn-outline-glow">
+                                <i class="fas fa-share-alt me-2"></i> راه‌های ارتباطی
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Down Arrow -->
+        <div class="scroll-down-arrow" onclick="document.getElementById('stats').scrollIntoView({behavior:'smooth'})">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-container">
+        <div class="marquee-text">
+            ✦ طراحی وب‌سایت ✦ دیجیتال مارکتینگ ✦ طراحی کاور اینستاگرام ✦ تدوین ویدئو ✦ مشاوره رایگان ✦ سئو ✦ مدیریت شبکه‌های اجتماعی ✦ طراحی لوگو ✦ تولید محتوا ✦ بهینه‌سازی سایت ✦ طراحی وب‌سایت ✦ دیجیتال مارکتینگ ✦ طراحی کاور اینستاگرام ✦ تدوین ویدئو ✦ مشاوره رایگان ✦ سئو ✦
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <section id="stats" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-6 col-md-3 animate-on-scroll" style="transition-delay: 0.1s;">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="313">0</div>
+                        <div class="stat-label">پروژه موفق</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 animate-on-scroll" style="transition-delay: 0.2s;">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="280">0</div>
+                        <div class="stat-label">مشتری راضی</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 animate-on-scroll" style="transition-delay: 0.3s;">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="6">0</div>
+                        <div class="stat-label">سال تجربه</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 animate-on-scroll" style="transition-delay: 0.4s;">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="24">0</div>
+                        <div class="stat-label">ساعت پشتیبانی</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5" style="padding: 100px 0 !important;">
+        <div class="container">
+            <div class="animate-on-scroll">
+                <h2 class="section-title">
+                    <i class="fas fa-concierge-bell me-2"></i>خدمات ما
+                </h2>
+                <p class="section-subtitle">بهترین خدمات دیجیتال مارکتینگ و طراحی برای رشد کسب‌وکار شما</p>
+                <div class="glow-divider"></div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 animate-on-scroll" style="transition-delay: 0.1s;">
+                    <div class="service-card h-100">
+                        <div class="service-icon si-1">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <h4>طراحی کاور</h4>
+                        <p>طراحی کاور اختصاصی و حرفه‌ای برای پست‌های اینستاگرام، استوری و هایلایت</p>
+                        <div class="service-price">از ۲۵۰ هزار تومان</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 animate-on-scroll" style="transition-delay: 0.2s;">
+                    <div class="service-card h-100" style="position: relative;">
+                        <div class="popular-badge">🔥 پرفروش</div>
+                        <div class="service-icon si-2">
+                            <i class="fas fa-film"></i>
+                        </div>
+                        <h4>تدوین ویدئو</h4>
+                        <p>تدوین حرفه‌ای ریلز، استوری و ویدئوهای تبلیغاتی با افکت‌های خاص و جذاب</p>
+                        <div class="service-price">از ۸۰۰ هزار تومان</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 animate-on-scroll" style="transition-delay: 0.3s;">
+                    <div class="service-card h-100">
+                        <div class="service-icon si-3">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <h4>طراحی پست</h4>
+                        <p>طراحی پست اینستاگرامی خلاقانه شامل اسلاید، اینفوگرافیک و پست تکی</p>
+                        <div class="service-price">از ۵۰۰ هزار تومان</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 animate-on-scroll" style="transition-delay: 0.4s;">
+                    <div class="service-card h-100">
+                        <div class="service-icon si-4">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h4>طراحی وب‌سایت</h4>
+                        <p>طراحی و توسعه وب‌سایت مدرن، واکنش‌گرا و بهینه‌شده برای موتورهای جستجو</p>
+                        <div class="service-price">از ۴ میلیون تومان</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5" style="padding: 100px 0 !important;">
+        <div class="container">
+            <div class="animate-on-scroll">
+                <h2 class="section-title">
+                    <i class="fas fa-user-tie me-2"></i>درباره ما
+                </h2>
+                <p class="section-subtitle">با ما بیشتر آشنا شوید</p>
+                <div class="glow-divider"></div>
+            </div>
+
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6 animate-on-scroll from-right">
+                    <div class="about-card">
+                        <h3 style="font-weight: 900; margin-bottom: 20px;">
+                            <span style="background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">چرا ما را انتخاب کنید؟</span>
+                        </h3>
+                        <p style="color: #aaa; line-height: 2; margin-bottom: 30px;">
+                            من یک متخصص تولید محتوا و طراحی وب و دیجیتال مارکتر با بیش از ۶ سال تجربه هستم. تخصص اصلی من در تولید محتوا مدرن، مدیریت شبکه‌های اجتماعی، تولید محتوای خلاقانه و استراتژی دیجیتال مارکتینگ است. با من، کسب‌وکار شما در فضای دیجیتال درخشان خواهد شد.
+                        </p>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-6">
+                                <div style="background: rgba(108,99,255,0.1); padding: 15px; border-radius: 12px; text-align: center;">
+                                    <i class="fas fa-check-circle" style="color: var(--primary); font-size: 1.5rem;"></i>
+                                    <p class="mt-2 mb-0" style="font-size: 0.9rem;">تحویل به موقع</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div style="background: rgba(255,101,132,0.1); padding: 15px; border-radius: 12px; text-align: center;">
+                                    <i class="fas fa-headset" style="color: var(--secondary); font-size: 1.5rem;"></i>
+                                    <p class="mt-2 mb-0" style="font-size: 0.9rem;">پشتیبانی ۲۴/۷</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div style="background: rgba(0,217,255,0.1); padding: 15px; border-radius: 12px; text-align: center;">
+                                    <i class="fas fa-redo" style="color: var(--accent); font-size: 1.5rem;"></i>
+                                    <p class="mt-2 mb-0" style="font-size: 0.9rem;">ریوایز نامحدود</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div style="background: rgba(255,215,0,0.1); padding: 15px; border-radius: 12px; text-align: center;">
+                                    <i class="fas fa-hand-holding-usd" style="color: #FFD700; font-size: 1.5rem;"></i>
+                                    <p class="mt-2 mb-0" style="font-size: 0.9rem;">قیمت مناسب</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 animate-on-scroll from-left">
+                    <div class="about-card">
+                        <h4 style="font-weight: 700; margin-bottom: 30px;">مهارت‌های تخصصی</h4>
+
+                        <div class="skill-bar">
+                            <div class="skill-bar-label">
+                                <span>طراحی وب‌سایت</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill sbf-1" data-width="95"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-bar">
+                            <div class="skill-bar-label">
+                                <span>دیجیتال مارکتینگ</span>
+                                <span>98%</span>
+                            </div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill sbf-2" data-width="98"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-bar">
+                            <div class="skill-bar-label">
+                                <span>طراحی گرافیک</span>
+                                <span>100%</span>
+                            </div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill sbf-3" data-width="100"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-bar">
+                            <div class="skill-bar-label">
+                                <span>تدوین ویدئو</span>
+                                <span>100%</span>
+                            </div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill sbf-4" data-width="100"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-bar">
+                            <div class="skill-bar-label">
+                                <span>سئو و بهینه‌سازی</span>
+                                <span>92%</span>
+                            </div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill sbf-1" data-width="92"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5" style="padding: 80px 0 !important;">
+        <div class="container">
+            <div class="animate-on-scroll">
+                <h2 class="section-title">
+                    <i class="fas fa-comments me-2"></i>نظرات مشتریان
+                </h2>
+                <p class="section-subtitle">آنچه مشتریان ما می‌گویند</p>
+                <div class="glow-divider"></div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4 animate-on-scroll" style="transition-delay: 0.1s;">
+                    <div class="testimonial-card h-100">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p style="color: #bbb; line-height: 1.8; margin-bottom: 20px;">«طراحی وب‌سایتی که برام ساخت فوق‌العاده بود. هم زیبا و هم سریع. فروش ما ۳ برابر شد!»</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <div style="width: 45px; height: 45px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;">م</div>
+                            <div>
+                                <div style="font-weight: 700;">محمد احمدی</div>
+                                <div style="color: #888; font-size: 0.85rem;">مدیر فروشگاه آنلاین</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 animate-on-scroll" style="transition-delay: 0.2s;">
+                    <div class="testimonial-card h-100">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p style="color: #bbb; line-height: 1.8; margin-bottom: 20px;">«مدیریت اینستاگرام و طراحی پست‌ها عالی بود. فالوورهامون ۱۰ برابر شد و تعامل خیلی بالا رفت.»</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <div style="width: 45px; height: 45px; background: linear-gradient(135deg, var(--secondary), #FFD700); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;">س</div>
+                            <div>
+                                <div style="font-weight: 700;">سارا محمدی</div>
+                                <div style="color: #888; font-size: 0.85rem;">صاحب برند پوشاک</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 animate-on-scroll" style="transition-delay: 0.3s;">
+                    <div class="testimonial-card h-100">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p style="color: #bbb; line-height: 1.8; margin-bottom: 20px;">«ویدئوهای تبلیغاتی فوق‌العاده‌ای تدوین کرد. کیفیت کار و خلاقیت واقعاً بی‌نظیر بود.»</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <div style="width: 45px; height: 45px; background: linear-gradient(135deg, var(--accent), #00ff88); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;">ع</div>
+                            <div>
+                                <div style="font-weight: 700;">علی رضایی</div>
+                                <div style="color: #888; font-size: 0.85rem;">مدیر استارتاپ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Arrow to Contact -->
+    <div class="contact-arrow-container animate-on-scroll">
+        <a href="#social" class="contact-arrow">
+            <span>راه‌های ارتباطی</span>
+            <i class="fas fa-chevron-down"></i>
+            <i class="fas fa-chevron-down" style="margin-top: -15px; opacity: 0.5;"></i>
+        </a>
+    </div>
+
+    <!-- Booking Section -->
+    <section id="booking" class="py-5" style="padding: 100px 0 !important;">
+        <div class="container">
+            <div class="animate-on-scroll">
+                <h2 class="section-title">
+                    <i class="fas fa-calendar-check me-2"></i>رزرو خدمات
+                </h2>
+                <p class="section-subtitle">سفارش خود را ثبت کنید یا وقت مشاوره رزرو نمایید</p>
+                <div class="glow-divider"></div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-7 animate-on-scroll from-right">
+                    <div class="booking-card">
+                        <form id="bookingForm">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">نام و نام خانوادگی</label>
+            <input type="text" id="bookName" class="form-control" placeholder="نام شما" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">شماره تماس</label>
+            <input type="tel" id="bookPhone" class="form-control" placeholder="09123456789" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">ایمیل (اختیاری)</label>
+            <input type="email" id="bookEmail" class="form-control" placeholder="email@example.com">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">نوع خدمت</label>
+            <select id="bookService" class="form-select" required>
+                <option value="">انتخاب کنید...</option>
+                <option>طراحی کاور اینستاگرام</option>
+                <option>تدوین ویدئو / ریلز</option>
+                <option>طراحی پست اینستاگرامی</option>
+                <option>طراحی وب‌سایت</option>
+                <option>مدیریت شبکه‌های اجتماعی</option>
+                <option>مشاوره دیجیتال مارکتینگ</option>
+                <option>سئو و بهینه‌سازی</option>
+                <option>سایر خدمات</option>
+            </select>
+        </div>
+        <div class="col-12">
+            <label class="form-label">توضیحات پروژه</label>
+            <textarea id="bookDesc" class="form-control" rows="4" placeholder="جزئیات پروژه یا سوالات خود را بنویسید..."></textarea>
+        </div>
+        <div class="col-12">
+            <button type="submit" id="bookingBtn" class="btn btn-glow btn-primary-glow w-100" style="padding: 16px;">
+                <i class="fas fa-paper-plane me-2"></i> ارسال درخواست
+            </button>
+        </div>
+    </div>
+</form>
+                    </div>
+                </div>
+                <div class="col-lg-5 animate-on-scroll from-left">
+                    <!-- Consultation CTA -->
+                    <div class="booking-card mb-4" style="background: linear-gradient(135deg, rgba(108,99,255,0.15), rgba(0,217,255,0.05)); border-color: rgba(108,99,255,0.3);">
+                        <div class="text-center">
+                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 2rem;">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <h4 style="font-weight: 700;">وقت مشاوره رایگان</h4>
+                            <p style="color: #aaa; margin: 15px 0;">
+                                ۳۰ دقیقه مشاوره رایگان برای بررسی نیازهای کسب‌وکار شما و ارائه بهترین راه‌حل
+                            </p>
+                            <button class="btn btn-glow btn-primary-glow w-100" data-bs-toggle="modal" data-bs-target="#consultModal" style="padding: 14px;">
+                                <i class="fas fa-video me-2"></i> رزرو مشاوره رایگان
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Contact Cards -->
+                    <div class="booking-card">
+                        <h5 style="font-weight: 700; margin-bottom: 20px;">
+                            <i class="fas fa-bolt me-2" style="color: var(--accent);"></i>ارتباط سریع
+                        </h5>
+                        <a href="https://api.whatsapp.com/send/?phone=989154847098&text=%D8%B3%D9%84%D8%A7%D9%85+%21+%20%D8%A7%DB%8C%D8%AF%DB%8C%20%D9%85%D9%86%20%D8%AF%D8%B1%20%D8%AA%D9%85%D8%A7%D9%85%20%D9%81%D8%B6%D8%A7%20%D9%87%D8%A7%DB%8C%20%D9%85%D8%AC%D8%A7%D8%B2%DB%8C%20mahdiedit_official%20&type=phone_number&app_absent=0" class="d-flex align-items-center gap-3 p-3 rounded-3 mb-3" style="background: rgba(37,211,102,0.1); text-decoration: none; color: #fff; transition: all 0.3s;" onmouseover="this.style.background='rgba(37,211,102,0.2)'" onmouseout="this.style.background='rgba(37,211,102,0.1)'">
+                            <i class="fab fa-whatsapp" style="font-size: 1.5rem; color: #25D366;"></i>
+                            <div>
+                                <div style="font-weight: 600;">واتساپ</div>
+                                <div style="font-size: 0.85rem; color: #888;">پاسخ‌گویی فوری</div>
+                            </div>
+                            <i class="fas fa-external-link-alt me-auto" style="color: #666;"></i>
+                        </a>
+                        <a href="https://t.me/M_Editorr" class="d-flex align-items-center gap-3 p-3 rounded-3 mb-3" style="background: rgba(0,136,204,0.1); text-decoration: none; color: #fff; transition: all 0.3s;" onmouseover="this.style.background='rgba(0,136,204,0.2)'" onmouseout="this.style.background='rgba(0,136,204,0.1)'">
+                            <i class="fab fa-telegram" style="font-size: 1.5rem; color: #0088cc;"></i>
+                            <div>
+                                <div style="font-weight: 600;">تلگرام</div>
+                                <div style="font-size: 0.85rem; color: #888;">پیام مستقیم</div>
+                            </div>
+                            <i class="fas fa-external-link-alt me-auto" style="color: #666;"></i>
+                        </a>
+                        <a href="https://mail.google.com/mail/mahdi.e8781@gmail.com" class="d-flex align-items-center gap-3 p-3 rounded-3" style="background: rgba(108,99,255,0.1); text-decoration: none; color: #fff; transition: all 0.3s;" onmouseover="this.style.background='rgba(108,99,255,0.2)'" onmouseout="this.style.background='rgba(108,99,255,0.1)'">
+                            <i class="fas fa-envelope" style="font-size: 1.5rem; color: var(--primary);"></i>
+                            <div>
+                                <div style="font-weight: 600;">ایمیل</div>
+                                <div style="font-size: 0.85rem; color: #888;">mahdi.e8781@gmail.com</div>
+                            </div>
+                            <i class="fas fa-external-link-alt me-auto" style="color: #666;"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5" style="padding: 80px 0 !important;">
+        <div class="container">
+            <div class="animate-on-scroll scale-up">
+                <div style="background: linear-gradient(135deg, rgba(108,99,255,0.2), rgba(255,101,132,0.1)); border: 1px solid rgba(108,99,255,0.2); border-radius: 30px; padding: 60px 40px; text-align: center; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(108,99,255,0.2), transparent); border-radius: 50%;"></div>
+                    <div style="position: absolute; bottom: -50px; left: -50px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(255,101,132,0.2), transparent); border-radius: 50%;"></div>
+
+                    <h2 style="font-size: 2.2rem; font-weight: 900; margin-bottom: 20px; position: relative; z-index: 1;">
+                        🚀 آماده‌اید کسب‌وکارتان را
+                        <span style="background: linear-gradient(135deg, var(--accent), var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">متحول</span>
+                        کنید؟
+                    </h2>
+                    <p style="color: #aaa; font-size: 1.1rem; max-width: 600px; margin: 0 auto 30px; position: relative; z-index: 1;">
+                        همین الان اقدام کنید و از مشاوره رایگان بهره‌مند شوید. بگذارید با هم، آینده دیجیتال کسب‌وکار شما را بسازیم!
+                    </p>
+                    <div class="d-flex gap-3 justify-content-center flex-wrap" style="position: relative; z-index: 1;">
+                        <a href="https://api.whatsapp.com/send/?phone=989154847098&text=%D8%B3%D9%84%D8%A7%D9%85+%21+%20%D8%A7%DB%8C%D8%AF%DB%8C%20%D9%85%D9%86%20%D8%AF%D8%B1%20%D8%AA%D9%85%D8%A7%D9%85%20%D9%81%D8%B6%D8%A7%20%D9%87%D8%A7%DB%8C%20%D9%85%D8%AC%D8%A7%D8%B2%DB%8C%20mahdiedit_official%20&type=phone_number&app_absent=0" class="btn btn-glow btn-primary-glow">
+                            <i class="fas fa-fire me-2"></i> شروع همکاری
+                        </a>
+                        <a href="tel:+989154847098" class="btn btn-glow btn-outline-glow">
+                            <i class="fas fa-phone me-2"></i> تماس فوری
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Links Section -->
+    <section id="social" class="py-5" style="padding: 100px 0 !important;">
+        <div class="container">
+            <div class="animate-on-scroll">
+                <h2 class="section-title">
+                    <i class="fas fa-share-nodes me-2"></i>راه‌های ارتباطی
+                </h2>
+                <p class="section-subtitle">ما را در شبکه‌های اجتماعی دنبال کنید</p>
+                <div class="glow-divider"></div>
+            </div>
+
+            <div class="social-grid animate-on-scroll" style="max-width: 900px; margin: 0 auto;">
+                <a href="https://www.instagram.com/mahdiedit_official/" class="social-btn s-instagram">
+                    <i class="fab fa-instagram"></i>
+                    <span>اینستاگرام</span>
+                </a>
+                <a href="https://api.whatsapp.com/send/?phone=989154847098&text=%D8%B3%D9%84%D8%A7%D9%85+%21+%20%D8%A7%DB%8C%D8%AF%DB%8C%20%D9%85%D9%86%20%D8%AF%D8%B1%20%D8%AA%D9%85%D8%A7%D9%85%20%D9%81%D8%B6%D8%A7%20%D9%87%D8%A7%DB%8C%20%D9%85%D8%AC%D8%A7%D8%B2%DB%8C%20mahdiedit_official%20&type=phone_number&app_absent=0" class="social-btn s-whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>واتساپ</span>
+                </a>
+                <a href="https://t.me/M_Editorr" class="social-btn s-telegram">
+                    <i class="fab fa-telegram"></i>
+                    <span>تلگرام</span>
+                </a>
+                <a href="https://www.linkedin.com/in/seyed-mahdi-esmaeili-49310b1b9/" class="social-btn s-linkedin">
+                    <i class="fab fa-linkedin-in"></i>
+                    <span>لینکدین</span>
+                </a>
+                <a href="https://x.com/Ediittorr" class="social-btn s-twitter">
+                    <i class="fab fa-x-twitter"></i>
+                    <span>توییتر</span>
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61556185355974" class="social-btn s-facebook">
+                    <i class="fab fa-facebook-f"></i>
+                    <span>فیس‌بوک</span>
+                </a>
+                <a href="https://github.com/SeyedMahdi-programmer" class="social-btn s-github">
+                    <i class="fab fa-github"></i>
+                    <span>گیت‌هاب</span>
+                </a>
+                <a href="https://ble.ir/mahdiedit_official" class="social-btn s-bale">
+                    <img src="https://ble.ir/favicon.ico" alt="بله" width="20" height="20" style="vertical-align: middle;">
+                    <span>بله</span>
+                </a>
+                <a href="https://rubika.ir/mahdiedit_official" class="social-btn s-rubika">
+                    <img src="https://web.rubika.ir/favicon.ico" alt="روبیکا" width="20" height="20" style="vertical-align: middle;">
+                    <span>روبیکا</span>
+                </a>
+                <a href="https://eitaa.com/@mahdiedit_official" class="social-btn s-eitaa">
+                    <img src="https://eitaa.com/favicon.ico" alt="ایتا" width="20" height="20" style="vertical-align: middle;">
+                    <span>ایتا</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-end mb-3 mb-md-0">
+                    <span style="font-weight: 900; font-size: 1.3rem; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        <i class="fas fa-film me-2"></i>Mahdi Editor
+                    </span>
+                </div>
+                <div class="col-md-6 text-center text-md-start">
+                    <p style="color: #666; margin: 0; font-size: 0.9rem;">
+                        © ۱۴۰۵ تمامی حقوق محفوظ است.  <i class="" style="color: var(--secondary);"></i>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Consultation Badge -->
+    <div class="consult-badge" id="consultBadge">
+        <a href="#booking">
+            <i class="fas fa-calendar-check"></i>
+            <span>مشاوره رایگان</span>
+        </a>
+    </div>
+
+    <!-- Consultation Modal -->
+    <div class="modal fade" id="consultModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" style="font-weight: 700;">
+                        <i class="fas fa-calendar-alt me-2" style="color: var(--primary);"></i>رزرو وقت مشاوره
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="consultForm">
+    <div class="mb-3">
+        <label class="form-label">نام شما</label>
+        <input type="text" id="consName" class="form-control" placeholder="نام و نام خانوادگی" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">شماره تماس</label>
+        <input type="tel" id="consPhone" class="form-control" placeholder="09123456789" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">تاریخ مورد نظر</label>
+        <input type="date" id="consDate" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">ساعت ترجیحی</label>
+        <select id="consTime" class="form-select" required>
+            <option value="">انتخاب کنید...</option>
+            <option>۹:۰۰ - ۱۰:۰۰</option>
+                                <option>۱۰:۰۰ - ۱۱:۰۰</option>
+                                <option>۱۱:۰۰ - ۱۲:۰۰</option>
+                                <option>۱۴:۰۰ - ۱۵:۰۰</option>
+                                <option>۱۵:۰۰ - ۱۶:۰۰</option>
+                                <option>۱۶:۰۰ - ۱۷:۰۰</option>
+                                <option>۱۸:۰۰ - ۱۹:۰۰</option>
+                                <option>۲۰:۰۰ - ۲۱:۰۰</option>
+            <!-- بقیه ساعت‌ها... -->
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">موضوع مشاوره</label>
+        <textarea id="consSubject" class="form-control" rows="3" placeholder="کوتاه بنویسید..."></textarea>
+    </div>
+</form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" style="color: #aaa;" data-bs-dismiss="modal">انصراف</button>
+                    <button type="submit" form="consultForm" class="btn btn-glow btn-primary-glow" style="padding: 12px 30px;">
+                        <i class="fas fa-check me-2"></i> ثبت رزرو
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content text-center" style="padding: 40px;">
+                <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #00ff88, #00D9FF); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 2rem;">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h4 style="font-weight: 700;">ثبت شد 🎉</h4>
+                <p style="color: #888;">درخواست شما با موفقیت ثبت شد. به زودی با شما تماس می‌گیریم.</p>
+                <button class="btn btn-glow btn-primary-glow" data-bs-dismiss="modal" style="padding: 10px 30px;">متوجه شدم</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const colors = ['#6C63FF', '#FF6584', '#00D9FF', '#FFD700'];
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                const size = Math.random() * 6 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                particle.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Eye tracking
+        document.addEventListener('mousemove', (e) => {
+            const eyes = document.querySelectorAll('.eye');
+            eyes.forEach((eye, index) => {
+                const pupil = eye.querySelector('.pupil');
+                const rect = eye.getBoundingClientRect();
+                const eyeX = rect.left + rect.width / 2;
+                const eyeY = rect.top + rect.height / 2;
+                const angle = Math.atan2(e.clientY - eyeY, e.clientX - eyeX);
+                const distance = Math.min(10, Math.hypot(e.clientX - eyeX, e.clientY - eyeY) / 10);
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance;
+                pupil.style.transform = `translate(${x}px, ${y}px)`;
+            });
+
+            // Cursor follower
+            const cursor = document.getElementById('cursorFollower');
+            cursor.style.left = e.clientX - 15 + 'px';
+            cursor.style.top = e.clientY - 15 + 'px';
+        });
+
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('mainNav');
+            const backToTop = document.getElementById('backToTop');
+
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 400) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // Typewriter
+        const typewriterTexts = [
+            'طراحی وب‌سایت حرفه‌ای',
+            'دیجیتال مارکتینگ',
+            'طراحی کاور اینستاگرام',
+            'تدوین ویدئو و ریلز',
+            'مشاوره رشد کسب‌وکار',
+            'سئو و بهینه‌سازی',
+        ];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterEl = document.getElementById('typewriter');
+
+        function typeWriter() {
+            const currentText = typewriterTexts[textIndex];
+            if (isDeleting) {
+                typewriterEl.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriterEl.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentText.length) {
+                speed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % typewriterTexts.length;
+                speed = 500;
+            }
+
+            setTimeout(typeWriter, speed);
+        }
+        typeWriter();
+
+        // Animate on Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+
+                    // Animate skill bars
+                    const skillBars = entry.target.querySelectorAll('.skill-bar-fill');
+                    skillBars.forEach(bar => {
+                        const width = bar.getAttribute('data-width');
+                        setTimeout(() => {
+                            bar.style.width = width + '%';
+                        }, 300);
+                    });
+
+                    // Animate counters
+                    const counters = entry.target.querySelectorAll('.stat-number');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-count'));
+                        if (counter.innerText === '0') {
+                            animateCounter(counter, target);
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+        // Counter Animation
+        function animateCounter(el, target) {
+            let current = 0;
+            const increment = target / 60;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    el.textContent = target + '+';
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(current);
+                }
+            }, 30);
+        }
+
+        // Form Submission
+        // توکن و چت آیدی خود را اینجا وارد کنید
+const botToken = "8993460653:AAFcsIpuDhag4OXFsjTakKLKkR42n4leiJw"; 
+const chatId = "333755859";
+
+// تابع ارسال پیام به تلگرام
+async function sendToTelegram(messageText, buttonElement, originalButtonText) {
+    buttonElement.innerHTML = '<div class="spinner-border spinner-border-sm text-light" role="status"></div> در حال ارسال...';
+    buttonElement.disabled = true;
+
+    try {
+        const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: chatId,
+                text: messageText,
+                parse_mode: 'HTML'
+            })
+        });
+        
+        if (response.ok) {
+            const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+            successModal.show();
+        } else {
+            alert('خطا در ارتباط با سرور. لطفاً مستقیماً تماس بگیرید.');
+        }
+    } catch (error) {
+        alert('مشکلی پیش آمد. لطفاً اتصال اینترنت خود را بررسی کنید.');
+    } finally {
+        buttonElement.innerHTML = originalButtonText;
+        buttonElement.disabled = false;
+    }
+}
+
+// فرم ثبت سفارش (رزرو خدمات)
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('bookName').value;
+    const phone = document.getElementById('bookPhone').value;
+    const email = document.getElementById('bookEmail').value || 'ندارد';
+    const service = document.getElementById('bookService').value;
+    const desc = document.getElementById('bookDesc').value || 'بدون توضیحات';
+    
+    const message = `
+🛍 <b>سفارش جدید خدمات</b>
+👤 نام: ${name}
+📱 موبایل: ${phone}
+📧 ایمیل: ${email}
+💼 نوع خدمت: ${service}
+📝 توضیحات: 
+${desc}
+`;
+    
+    const btn = document.getElementById('bookingBtn');
+    sendToTelegram(message, btn, '<i class="fas fa-paper-plane me-2"></i> ارسال درخواست');
+    this.reset();
+});
+
+// فرم مودال (مشاوره رایگان)
+// دقت کنید در دکمه ثبت رزرو داخل مودال، رویداد onclick="submitConsult()" را بردارید و به این شکل عمل کنید:
+document.getElementById('consultForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('consName').value;
+    const phone = document.getElementById('consPhone').value;
+    const date = document.getElementById('consDate').value;
+    const time = document.getElementById('consTime').value;
+    const subject = document.getElementById('consSubject').value || 'بدون توضیحات';
+    
+    const message = `
+📞 <b>درخواست مشاوره رایگان</b>
+👤 نام: ${name}
+📱 موبایل: ${phone}
+📅 تاریخ: ${date}
+⏰ ساعت: ${time}
+📝 موضوع: 
+${subject}
+`;
+    
+    const btn = document.querySelector('#consultModal .modal-footer .btn-primary-glow');
+    
+    // مخفی کردن مودال مشاوره
+    const consultModal = bootstrap.Modal.getInstance(document.getElementById('consultModal'));
+    consultModal.hide();
+    
+    sendToTelegram(message, btn, '<i class="fas fa-check me-2"></i> ثبت رزرو');
+    this.reset();
+});
+
+// تغییر نوع دکمه سابمیت در مودال مشاوره
+// در HTML مودال، خط دکمه را به شکل زیر تغییر دهید:
+// <button type="submit" form="consultForm" class="btn btn-glow btn-primary-glow" style="padding: 12px 30px;">
+//     <i class="fas fa-check me-2"></i> ثبت رزرو
+// </button>
+
+        
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Close mobile menu
+                    const navCollapse = document.querySelector('.navbar-collapse');
+                    if (navCollapse.classList.contains('show')) {
+                        bootstrap.Collapse.getInstance(navCollapse).hide();
+                    }
+                }
+            });
+        });
+
+        // Parallax floating elements
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            document.querySelectorAll('.floating-element').forEach((el, i) => {
+                const speed = (i + 1) * 0.3;
+                el.style.transform = `translateY(${scrollY * speed * -0.1}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
